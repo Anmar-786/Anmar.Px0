@@ -629,6 +629,60 @@ header{background:rgba(124,86,49,.97)}
 .osend.top{margin-top:12px;font-size:15px;background:rgba(0,0,0,.32);border-color:var(--gold2)}
 .osend.top b{color:var(--gold3)}
 .wbr{text-align:center;font-size:13px;line-height:1.45;color:var(--text);margin:9px 4px 2px}.wbr b{color:#8A4B12}
+.best{padding:60px 0 46px;background:var(--pat-l,none) 0 0/230px auto,var(--cream)}
+.brow{display:grid;grid-auto-flow:column;grid-auto-columns:270px;gap:16px;overflow-x:auto;padding:8px 4px 16px;margin-top:26px;text-align:left;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.brow .card{scroll-snap-align:start}
+.brow::-webkit-scrollbar{height:6px}.brow::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+.bhint{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--goldD);margin-top:4px}
+.mnav{display:none}
+@media(max-width:860px){
+ .best{padding:44px 0 34px}.brow{grid-auto-columns:78vw;gap:12px}
+ .mnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:85;background:#4A2F17;border-top:1.5px solid var(--gold);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 22px rgba(0,0,0,.28)}
+ .mnav a,.mnav button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;color:#FFF1CC;font:600 10px 'Montserrat',sans-serif;letter-spacing:1px;text-transform:uppercase;padding:5px 2px;cursor:pointer}
+ .mnav svg{width:23px;height:23px}
+ .mnav i{position:absolute;top:0;left:calc(50% + 6px);min-width:17px;height:17px;border-radius:9px;background:var(--gold);color:#4A2F17;font:700 10.5px 'Montserrat',sans-serif;font-style:normal;display:flex;align-items:center;justify-content:center;padding:0 4px}
+ body{padding-bottom:62px}
+ .wafab,.bagfab{display:none!important}
+ .toast{bottom:78px}
+}
+.brow{display:grid;grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-columns:auto;gap:14px;overflow:visible;padding:0;margin-top:26px;scroll-snap-type:none}
+.b6{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;padding:0;text-align:left;font-family:inherit;color:inherit;transition:.2s;min-width:0}
+.b6:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(124,86,49,.18);border-color:var(--gold)}
+.b6 img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 40%;display:block;background:#d9c7a6}
+.b6 span{display:block;padding:10px 10px 12px}
+.b6 i{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:12.5px;color:var(--goldD);line-height:1}
+.b6 b{display:block;font-family:'Marcellus',serif;font-weight:400;font-size:17px;color:var(--green);line-height:1.15;margin-top:2px}
+.b6 small{display:block;font-size:9px;letter-spacing:1.8px;text-transform:uppercase;color:var(--gold);margin-top:3px}
+.b6 em{display:block;font-style:normal;font-family:'Marcellus',serif;font-size:14px;color:var(--goldD);margin-top:5px}
+.b6.all{justify-content:center;text-align:center;background:linear-gradient(135deg,var(--gold3),var(--gold),var(--gold2));border-color:var(--gold)}
+.b6.all b{font-size:20px;color:#4A2F17}.b6.all small{color:#4A2F17}.b6.all em{color:#4A2F17;font-family:'Montserrat',sans-serif;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;font-weight:700;margin-top:10px}
+@media(max-width:860px){
+ .brow{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-columns:auto;gap:8px;margin-top:18px}
+ .b6{border-radius:11px}.b6 span{padding:7px 7px 9px}
+ .b6 i{font-size:10.5px}.b6 b{font-size:13.5px}.b6 small{font-size:7.5px;letter-spacing:1px}.b6 em{font-size:12px;margin-top:3px}
+ .b6 img{aspect-ratio:5/4}
+ .b6.all b{font-size:15px}.b6.all em{font-size:8.5px;margin-top:6px}
+ .best{padding:34px 0 28px}.best .h2{font-size:26px}.best .sub{font-size:16px}.best .rule{margin:12px auto}
+}
+.top2 img.bt{object-fit:cover;object-position:center 50%}
+.b6 img{aspect-ratio:1/1!important;object-position:center 50%!important}
+.wm{display:none!important}
+.silk{display:none}
+@media(min-width:861px){
+ .silk{display:flex;position:absolute;inset:0;pointer-events:none}
+ .silk i{display:block;flex:0 1 auto;min-width:0;height:100%;aspect-ratio:713/1000;margin:0 auto;background:linear-gradient(rgba(64,40,18,.50),rgba(64,40,18,.50)),url('img/hero-silk.jpg') center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 20%,#000 80%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 20%,#000 80%,transparent 100%)}
+ .silk b{display:block;flex:none;height:100%;aspect-ratio:4/5}
+ .hero .bg{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%);mask-image:linear-gradient(90deg,transparent 0,#000 16%)}
+ .hero .veil{background:linear-gradient(180deg,rgba(40,24,10,.35) 0,rgba(40,24,10,0) 30%)}
+ .hero h1,.hero .tag,.hero p,.hero .eyebrow{text-shadow:0 2px 14px rgba(30,16,4,.8)}
+}
+@media(max-width:860px){
+ .hcards{position:relative;isolation:isolate;padding:14px 0 26px}
+ .hero .in>.mshop{position:relative;z-index:3;box-shadow:0 8px 24px rgba(20,10,2,.35)}
+ .hcards:before{content:"";position:absolute;z-index:-1;left:-22px;right:-22px;top:-96px;bottom:0;background:linear-gradient(180deg,rgba(52,32,14,.25) 0,rgba(52,32,14,.12) 50%,rgba(52,32,14,.3) 100%),url('img/hero-silk-720.jpg') center 22%/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 88%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 88%,transparent 100%)}
+ .hcards .hsale,.hcards .hdeal{background:rgba(44,27,12,.60);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);box-shadow:0 10px 30px rgba(20,10,2,.35)}
+ .hero .veil{background:linear-gradient(180deg,#5C3D20 0,#5C3D20 66%,rgba(78,50,25,.55) 76%,rgba(78,50,25,.38) 88%,rgba(78,50,25,.6) 100%)}
+}
 </style>
 </head>
 <body>
@@ -652,7 +706,7 @@ header{background:rgba(124,86,49,.97)}
 
 <a id="top"></a>
 <section class="hero" style="padding:0">
-  <div class="bg"></div><div class="veil"></div><div class="wm" id="heroWm"></div><div class="heroR"><div class="emb" id="heroEmb"></div><div class="nil">Looking for a fragrance<br> not in our list?<button onclick="goReq()">Request it →</button></div></div>
+  <div class="bg"></div><div class="veil"></div><div class="silk"><i></i><b></b></div><div class="wm" id="heroWm"></div><div class="heroR"><div class="emb" id="heroEmb"></div><div class="nil">Looking for a fragrance<br> not in our list?<button onclick="goReq()">Request it →</button></div></div>
   <div class="stars" id="stars"></div>
   <div class="in">
     <a class="mshop" href="#shop">Shop the collection <span>55 fragrances →</span></a>
@@ -685,8 +739,19 @@ header{background:rgba(124,86,49,.97)}
 </section>
 
 <div class="trust"><div class="wrap">
-  <span><b>✦</b>Alcohol-free</span><span><b>✦</b>Lasts 10–12 hrs</span><span><b>✦</b>Exchange guarantee</span><span><b>✦</b>Delivery all over India</span><span><b>✦</b>Imported oils</span>
+  <span><b>✦</b>500+ orders in 6 months</span><span><b>✦</b>Alcohol-free</span><span><b>✦</b>Lasts 10–12 hrs</span><span><b>✦</b>Exchange guarantee</span><span><b>✦</b>Delivered in 5–7 days, all India</span><span><b>✦</b>Imported oils</span>
 </div></div>
+
+<!-- BESTSELLERS -->
+<section id="best" class="center best">
+  <div class="wrap">
+    <div class="eyebrow">Most loved</div>
+    <div class="h2">Our bestsellers</div>
+    <div class="sub">500+ orders in the past 6 months</div>
+    <div class="rule"></div>
+    <div class="brow" id="bestRow"></div>
+  </div>
+</section>
 
 <!-- SCENT FINDER -->
 <section class="finder center" id="finder">
@@ -811,7 +876,7 @@ header{background:rgba(124,86,49,.97)}
     <div class="h2">Where we're exhibiting.</div>
     <div class="ev" id="events-list">
       <div class="evc"><div class="d">19 Dec</div><div class="n">Premium Exhibition × Anmar Perfumes</div><small>Saturday · Sahil Hotel, Mumbai Central</small></div>
-      <div class="evc"><div class="d">DM</div><div class="n">Home delivery, same week</div><small>Free above ₹499 · ₹50 below</small></div>
+      <div class="evc"><div class="d">DM</div><div class="n">Delivered in 5–7 days</div><small>Free above ₹499 · ₹50 below</small></div>
       <div class="evc"><div class="d">Custom</div><div class="n">Name on your bottle</div><small>Personalised wraps for gifting</small></div>
     </div>
     <a class="btn gold" href="https://instagram.com/anmar.perfumes" target="_blank" rel="noopener" style="margin-top:32px">Follow @anmar.perfumes</a>
@@ -824,7 +889,7 @@ header{background:rgba(124,86,49,.97)}
       <div>
         <h4>ANMAR PERFUMES</h4>
         <div class="ital" style="font-size:19px;color:var(--gold3)">Imported feel. Desi deal.</div>
-        <p style="margin-top:12px;max-width:380px">Alcohol-free attars &amp; perfumes made with imported oils. Free delivery above ₹499. UPI or cash on delivery.</p>
+        <p style="margin-top:12px;max-width:380px">Alcohol-free attars &amp; perfumes made with imported oils. Delivered in 5–7 days. Free delivery above ₹499. UPI or cash on delivery.</p>
         <a class="ig" href="https://instagram.com/anmar.perfumes" target="_blank" rel="noopener"><span class="igf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></span> @anmar.perfumes</a>
       </div>
       <div>
@@ -838,7 +903,7 @@ header{background:rgba(124,86,49,.97)}
         Alcohol-free · Oil-based<br>Lasts 10–12 hours<br>Exchange if it doesn't last<br>Imported oils
       </div>
     </div>
-    <div class="fine">© <span id="yr"></span> Anmar Perfumes · Mumbai, India · <span style="opacity:.6">site v16.7</span><br><span style="display:inline-block;margin-top:8px;max-width:720px;line-height:1.6;letter-spacing:.3px">Fragrances marked “Inspired by” are our own alcohol-free blends created in the style of well-known scents. Those names and trademarks belong to their respective owners; Anmar Perfumes is not affiliated with or endorsed by them.</span></div>
+    <div class="fine">© <span id="yr"></span> Anmar Perfumes · Mumbai, India · <span style="opacity:.6">site v17.3</span><br><span style="display:inline-block;margin-top:8px;max-width:720px;line-height:1.6;letter-spacing:.3px">Fragrances marked “Inspired by” are our own alcohol-free blends created in the style of well-known scents. Those names and trademarks belong to their respective owners; Anmar Perfumes is not affiliated with or endorsed by them.</span></div>
   </div>
 </footer>
 
@@ -869,9 +934,16 @@ header{background:rgba(124,86,49,.97)}
     <button class="btn wa" onclick="checkout()">Confirm order</button>
     <div class="wbr">(You will be routed to WhatsApp. Please <b>send the message</b> to confirm your order.)</div>
     <button class="cont" onclick="closeCart()">← Continue shopping</button>
-    <div class="fine">Name on bottle available on every item (+₹30) · UPI or cash on delivery · Free delivery above ₹499</div>
+    <div class="fine">Delivery in 5–7 days · Name on bottle available on every item (+₹30) · UPI or cash on delivery · Free delivery above ₹499</div>
   </div>
 </div>
+<nav class="mnav" aria-label="Quick links">
+  <a href="#shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Shop</span></a>
+  <a href="#top" onclick="openDeal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.4 5.200 5.600.700-4.100 3.900 1 5.600L12 16.200l-4.900 2.700 1-5.600L4 9.400l5.600-.700L12 3.500Z"/></svg><span>Deals</span></a>
+  <button onclick="openGift()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M3 7h18v3H3zM12 7v13M12 7c-1.500-3.500-5-3-5-1s2.500 1 5 1Zm0 0c1.500-3.500 5-3 5-1s-2.500 1-5 1Z"/></svg><span>Gift</span></button>
+  <button onclick="openCart()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.200 11.200a2 2 0 0 1-2 1.800H8.200a2 2 0 0 1-2-1.800L5 8Z"/><path d="M9 8V6.500a3 3 0 0 1 6 0V8"/></svg><span>Bag</span><i id="mnavN">0</i></button>
+  <a href="https://wa.me/918369391731?text=Hi%20Anmar%20Perfumes" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a8 8 0 0 0-6.900 12L4 20l4.200-1.100A8 8 0 1 0 12 4Z"/></svg><span>Chat</span></a>
+</nav>
 <div class="toast" id="toast"></div>
 <div class="nov" id="nov" onclick="if(event.target===this)closeNotes()"><div class="nm-box" id="nmBox"></div></div>
 
@@ -904,7 +976,6 @@ const RAW=[
 ['Serious','fresh','ginger,green herbs,bergamot|tea,pink pepper,orange blossom|woody notes,leather,amber','office,evening,medium',''],
 ['Bleu de Chanel','fresh','grapefruit,lemon,mint,pink pepper|ginger,spices,jasmine|incense,vetiver,cedar,sandalwood','office,evening,strong','hot'],
 ['Armani Silver','fresh','bergamot,lemon,marine|lavender,jasmine|cedar,musk,patchouli','daily,office,medium',''],
-['Escalo','fresh','bergamot,pink pepper|lavender,cedar|amber,musk,vetiver','daily,evening,medium',''],
 /* FLORAL */
 ['Mogra','floral','mogra|mogra,jasmine|sandalwood,musk','wedding,daily,medium',''],
 ['Kashmiri Rose','floral','rose|rose,geranium|sandalwood,musk','wedding,daily,medium',''],
@@ -925,6 +996,7 @@ const RAW=[
 ['Purity','musk','bergamot,lemon|jasmine,lily|white musk,sandalwood','daily,soft',''],
 /* OUD & WOODY */
 ['Imperial Valley','oud','pink pepper,davana,bergamot|oud,amber,rosemary|leather,vetiver,musk','evening,wedding,strong','hot'],
+['Escalo','oud','cinnamon,lemon|orange blossom,musk,rose|ambergris,honey,oud','evening,wedding,strong',''],
 ['Qatari Imperial','oud','berries,saffron|amber,rosemary|musk,vetiver,tonka','wedding,evening,strong','prem'],
 ['Reef 33','oud','saffron|rosemary|oud','evening,wedding,strong','prem'],
 ['Oud & Roses','oud','rose,lavender,lemon|sandalwood,white flowers,incense|oud,woody notes,oakmoss,musk','wedding,evening,strong',''],
@@ -955,13 +1027,16 @@ const RAW=[
 ['Peach Magic','sweet','peach,bergamot|jasmine,rose|vanilla,musk','daily,soft','']
 ];
 /* one line each: how does it smell */
-const SM={'Hawas':'Fresh sea breeze with crisp apple and a warm, musky finish.','Hawas Ice':'Icy apple and citrus over cool sea air; clean and energetic.','Aventus':'Juicy pineapple and blackcurrant with a smoky, woody trail.','Chrome':'Bright, clean citrus with a soft soapy-musk freshness.','Cool Water':'Cool mint and lavender, like stepping out of a cold shower.','Waha':'Sparkling citrus and sea salt with a calm vanilla-musk finish.','Pasha':'Classic barbershop lavender and mint over warm woods.','Serious':'Zesty ginger and tea with a smooth suede finish.','Bleu de Chanel':'Sharp grapefruit and mint over smoky incense and cedar.','Armani Silver':'Clean citrus and sea breeze with a soft woody base.','Escalo':'Fresh, peppery citrus that settles into warm amber.',
+const SM={'Hawas':'Fresh sea breeze with crisp apple and a warm, musky finish.','Hawas Ice':'Icy apple and citrus over cool sea air; clean and energetic.','Aventus':'Juicy pineapple and blackcurrant with a smoky, woody trail.','Chrome':'Bright, clean citrus with a soft soapy-musk freshness.','Cool Water':'Cool mint and lavender, like stepping out of a cold shower.','Waha':'Sparkling citrus and sea salt with a calm vanilla-musk finish.','Pasha':'Classic barbershop lavender and mint over warm woods.','Serious':'Zesty ginger and tea with a smooth suede finish.','Bleu de Chanel':'Sharp grapefruit and mint over smoky incense and cedar.','Armani Silver':'Clean citrus and sea breeze with a soft woody base.','Escalo':'Warm cinnamon and honey with rose over smooth, sweet oud.',
 'Mogra':'Pure, heady Indian jasmine on creamy sandalwood.','Kashmiri Rose':'A full, velvety rose in bloom on soft sandalwood.','Jannat Ul Firdaus':'Green and herbal on top, warm and floral underneath; a timeless attar.','Gucci Flora':'Sweet pear and white gardenia with a sugary warmth.','Chanel Chance':'Sparkling and floral with a soft, powdery vanilla trail.','Rose Noir':'A dark, moody rose with mossy, musky depth.','Hudson Valley':'Rich rose and blackcurrant with saffron and warm amber.','Auram':'Juicy raspberry and white flowers wrapped in warm vanilla.','Glow':'Soft, soapy-clean flowers and musk, like fresh skin.','Laviza':'Gentle peach and jasmine with a soft musky finish.',
 'Musk Tahara':'Soft, powdery white musk; clean like fresh laundry.','Misk Rijali':'Clean white musk with a light floral lift; quietly elegant.','Musk Rose':'Sweet rose folded into warm, creamy musk.','Brut Musk':'Old-school lavender and spice over a warm musk.','Musk Maria':'Powdery white musk with a creamy, sweet softness.','Purity':'Fresh citrus and white flowers over clean musk.',
 'Imperial Valley':'Spicy and leathery with smooth oud; bold and royal.','Qatari Imperial':'Saffron and red fruits over warm amber and musk.','Reef 33':'Saffron-rich oud with a herbal edge; deep and long-lasting.','Oud & Roses':'The classic Arabian pairing of fresh rose and smoky oud.','White Oud':'Light, creamy oud with rose and a soft musky sweetness.','Blue Oud':'Cool, leathery oud with smoky incense.','Purple Oud':'Saffron and spice over deep oud and amber.','Turkish Oud':'Saffron and rose over rich, smoky oud.','Mukhallat Badar':'Warm sandalwood and musk blended into amber and oud.','Khaas Oud':'Deep oud and rose with a leathery, amber warmth.','Ashrafi Oud':'Royal saffron, rose and oud; rich and traditional.','Black Afghano':'Dark, smoky and resinous with coffee and incense.','Amber Wood':'Spiced apple and lavender over warm amber and woods.','Kesar Chandan':'Golden saffron on creamy sandalwood; calm and soothing.','Burberry London':'Cosy cinnamon, leather and pipe tobacco.','CR7':'Fresh lavender and spice drying down to sweet tobacco and vanilla.',
 'Qawah':'Fresh-brewed coffee with praline, cardamom and vanilla.','9PM':'Sweet spiced apple and vanilla; made for nights out.','Night Out':'Fruity on top, with toffee and soft suede beneath.','Tobacco Vanilla':'Rich pipe tobacco and vanilla with cocoa and dried fruits.','Vanilla Candy':'Sugary vanilla, caramel and marshmallow; like a sweet shop.','Marshmallow':'Fluffy marshmallow and strawberry with creamy vanilla.','P.Kunafa':'Warm pistachio, cream and honey; like fresh kunafa.','Chocolate S':'Melted chocolate and vanilla over warm musk.','Akoya':'Sweet raspberry and caramel on a soft leathery wood.','Burberry Her':'A burst of sweet berries with soft jasmine and musk.','Juicy Apple':'Crisp red apple and berries with a vanilla sweetness.','Peach Magic':'Ripe, juicy peach with soft flowers and vanilla.'};
-const INSP=new Set(['Bleu de Chanel','Hawas','Hawas Ice','Imperial Valley','Hudson Valley','Aventus','Chrome','Cool Water','Armani Silver','CR7','Brut Musk','Burberry London','Pasha','Waha','Qawah','9PM','Gucci Flora','Burberry Her','Chanel Chance','Reef 33','Black Afghano','Tobacco Vanilla','Amber Wood','Auram','Oud & Roses','Vanilla Candy','Qatari Imperial','P.Kunafa','Serious','Akoya','Misk Rijali']);
+const INSP=new Set(['Escalo','Bleu de Chanel','Hawas','Hawas Ice','Imperial Valley','Hudson Valley','Aventus','Chrome','Cool Water','Armani Silver','CR7','Brut Musk','Burberry London','Pasha','Waha','Qawah','9PM','Gucci Flora','Burberry Her','Chanel Chance','Reef 33','Black Afghano','Tobacco Vanilla','Amber Wood','Auram','Oud & Roses','Vanilla Candy','Qatari Imperial','P.Kunafa','Serious','Akoya','Misk Rijali']);
 const P=RAW.map(r=>{const[t,h,b]=r[2].split('|').map(x=>x.split(','));return{id:r[0].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,''),name:r[0],fam:r[1],top:t,heart:h,base:b,mood:r[3].split(','),hot:r[4]==='hot',prem:r[4]==='prem',insp:INSP.has(r[0]),smell:SM[r[0]]||''}});
+/* BESTSELLERS — edit this list (exact names, in display order) */
+const BEST=['Imperial Valley','Hawas','Escalo','Pasha','Turkish Oud'];
+P.forEach(p=>{p.hot=BEST.includes(p.name);if(p.hot)p.prem=false});
 const FAMS=[['all','All'],['fresh','Fresh'],['floral','Floral'],['musk','Musk'],['oud','Oud & Woody'],['sweet','Sweet & Fruity']];
 const ONYX=['#A47A4C','#5C3D20'];const FAMG={fresh:ONYX,floral:ONYX,musk:ONYX,oud:ONYX,sweet:ONYX};
 const FAML={fresh:'Fresh',floral:'Floral',musk:'Musk',oud:'Oud & Woody',sweet:'Sweet & Fruity'};
@@ -991,7 +1066,7 @@ function buyUI(p){const s=S(p.id);return `<div class="tog">${['p','a'].map(t=>`<
   <button class="add" onclick="add('${p.id}')">Add to bag</button>`}
 function cardHTML(p){return `<div class="card" id="c-${p.id}">
   <div class="top2" onclick="openNotes('${p.id}')">
-    <img class="bt" src="img/bottle-640.jpg" srcset="img/bottle-320.jpg 320w, img/bottle-640.jpg 640w, img/bottle-960.jpg 960w" sizes="(max-width:520px) 46vw, (max-width:860px) 32vw, 190px" alt="Anmar perfume bottle" loading="lazy" decoding="async">
+    <img class="bt" src="img/bottle-sq-800.jpg" srcset="img/bottle-sq-400.jpg 400w, img/bottle-sq-800.jpg 800w" sizes="(max-width:700px) 50vw, 300px" alt="Anmar perfume bottle" loading="lazy" decoding="async">
     <div class="nt">${[['Top',p.top[0]],['Heart',p.heart[0]],['Base',p.base[0]]].map(([t,n])=>`<div style="background-image:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.25)),url('${ph(n,300)}')"><small>${t}</small><span>${cap(n)}</span></div>`).join('')}</div>
     ${p.hot?'<span class="badge">Bestseller</span>':p.prem?'<span class="badge prem">Premium</span>':''}</div>
   <div class="bd">${p.insp?'<div class="insp">Inspired by</div>':''}<button class="nm" onclick="openNotes('${p.id}')">${p.name}</button>
@@ -1096,7 +1171,7 @@ function renderCart(){
     ${own?'':`<label class="cn"><input type="checkbox" ${c.nm?'checked':''} onchange="cname(${i},this.checked)"> Add name on bottle <b>+${money(CUSTOM)}</b></label>${c.nm?`<input class="cnt" id="cn${i}" maxlength="18" placeholder="Name to print" value="${esc(c.nt||'')}" oninput="ctext(${i},this.value)">`:''}`}
     <button class="rm" onclick="chg(${i},-99)">remove</button></div><div class="pr">${money(unit(c)*c.q)}</div></div>`}).join(''):'<div class="empty">Your bag is empty.<br>Aapki khushbu intezaar kar rahi hai.</div>';
   const sh=ship(tot);document.getElementById('cSub').textContent=money(tot);document.getElementById('cShip').textContent=tot?(sh?money(sh):'FREE'):'—';document.getElementById('cHint').textContent=sh?'Add '+money(FREE_ABOVE-tot)+' more for free delivery':'';
-  document.getElementById('cTotal').textContent=money(tot+sh);document.getElementById('cartN').textContent=n;{const f=document.getElementById('bagFabN');if(f)f.textContent=n}
+  document.getElementById('cTotal').textContent=money(tot+sh);document.getElementById('cartN').textContent=n;{const f=document.getElementById('bagFabN');if(f)f.textContent=n;const m=document.getElementById('mnavN');if(m){m.textContent=n;m.style.display=n?'flex':'none'}}
 }
 function openCart(){const d=document.getElementById('dr');d.classList.add('on');d.scrollTop=0;document.getElementById('ov').classList.add('on');document.body.style.overflow='hidden'}
 function closeCart(){document.getElementById('dr').classList.remove('on');document.getElementById('ov').classList.remove('on');if(!document.getElementById('nov').classList.contains('on'))document.body.style.overflow=''}
@@ -1204,6 +1279,7 @@ function toast(t){const e=document.getElementById('toast');e.textContent=t;e.cla
 {const w=document.getElementById('heroWm');if(w){let g='';for(let i=0;i<26;i++){const r=Math.random,a=(r()-.5)*1.9,d=110+r()*300;g+=`<span style="--dx:${(Math.sin(a)*d).toFixed(0)}px;--dy:${(-Math.cos(a)*d).toFixed(0)}px;--s:${(9+r()*15).toFixed(0)}px;--t:${(3+r()*3.5).toFixed(1)}s;--dl:${(-r()*6).toFixed(1)}s">${['✦','✧','✦','·','✦'][i%5]}</span>`}
   w.innerHTML=document.getElementById('heroEmb').innerHTML.replace(/hg/g,'wg')+'<div class="gl">'+g+'</div>'}}
 renderFilters();renderGrid();renderCart();
+{const br=document.getElementById('bestRow');if(br)br.innerHTML=BEST.map(n=>P.find(p=>p.name===n)).filter(Boolean).map(p=>`<button class="b6" onclick="openNotes('${p.id}')"><img src="img/bottle-sq-400.jpg" alt="" loading="lazy"><span>${p.insp?'<i>Inspired by</i>':''}<b>${p.name}</b><small>${FAML[p.fam]}</small><em>from ${money(Math.min(PRICE.p[10],PRICE.a[3]))}</em></span></button>`).join('')+`<a class="b6 all" href="#shop"><span><b>View all ${P.length}</b><small>fragrances</small><em>Shop the collection →</em></span></a>`}
 {const bf=document.getElementById('bagFab'),sc=()=>{if(bf)bf.classList.toggle('show',(window.scrollY||document.documentElement.scrollTop||0)>420)};if(window.addEventListener)window.addEventListener('scroll',sc,{passive:true});sc()}renderDeal();tick();setInterval(tick,1000);paintSale();reqSize('50');
 {const ne=document.getElementById('navEmb');if(ne)ne.innerHTML=document.getElementById('heroEmb').innerHTML.replace(/hg/g,'ng')}
 document.getElementById('yr').textContent=new Date().getFullYear();
