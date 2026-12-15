@@ -683,6 +683,8 @@ header{background:rgba(124,86,49,.97)}
  .hcards .hsale,.hcards .hdeal{background:rgba(44,27,12,.60);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);box-shadow:0 10px 30px rgba(20,10,2,.35)}
  .hero .veil{background:linear-gradient(180deg,#5C3D20 0,#5C3D20 66%,rgba(78,50,25,.55) 76%,rgba(78,50,25,.38) 88%,rgba(78,50,25,.6) 100%)}
 }
+.freeA{margin-top:9px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:#FFE9A8;text-align:center;background:rgba(227,194,118,.16);border:1px dashed rgba(227,194,118,.7);border-radius:999px;padding:6px 10px;position:relative;z-index:1}
+.nm-in .freeA{margin:10px 0 4px}
 </style>
 </head>
 <body>
@@ -712,7 +714,8 @@ header{background:rgba(124,86,49,.97)}
     <a class="mshop" href="#shop">Shop the collection <span>55 fragrances →</span></a>
     <div class="hcards"><div class="hsale" onclick="openSale()">
       <div class="sale"><i></i><span class="saleName">Sale is now live</span></div>
-      <div class="so"><div><small>Buy 2 × 30 ml</small><em>₹1,199</em><s>₹1,398</s></div><div><small>Buy 2 × 50 ml</small><em>₹1,499</em><s>₹1,798</s></div><div><small>Buy 2 × 100 ml</small><em>₹1,999</em><s>₹2,798</s></div><span class="go">Shop sale →</span></div>
+      <div class="so"><div><small>Buy 2 × 30 ml</small><em>₹1,299</em><s>₹1,598</s></div><div><small>Buy 2 × 50 ml</small><em>₹1,599</em><s>₹1,898</s></div><div><small>Buy 2 × 100 ml</small><em>₹2,499</em><s>₹3,598</s></div><span class="go">Shop sale →</span></div>
+      <div class="freeA">🎁 Free attar with every offer</div>
     </div>
     <div class="hdeal" onclick="openDeal()">
       <div class="hrow">
@@ -903,7 +906,7 @@ header{background:rgba(124,86,49,.97)}
         Alcohol-free · Oil-based<br>Lasts 10–12 hours<br>Exchange if it doesn't last<br>Imported oils
       </div>
     </div>
-    <div class="fine">© <span id="yr"></span> Anmar Perfumes · Mumbai, India · <span style="opacity:.6">site v17.3</span><br><span style="display:inline-block;margin-top:8px;max-width:720px;line-height:1.6;letter-spacing:.3px">Fragrances marked “Inspired by” are our own alcohol-free blends created in the style of well-known scents. Those names and trademarks belong to their respective owners; Anmar Perfumes is not affiliated with or endorsed by them.</span></div>
+    <div class="fine">© <span id="yr"></span> Anmar Perfumes · Mumbai, India · <span style="opacity:.6">site v17.4</span><br><span style="display:inline-block;margin-top:8px;max-width:720px;line-height:1.6;letter-spacing:.3px">Fragrances marked “Inspired by” are our own alcohol-free blends created in the style of well-known scents. Those names and trademarks belong to their respective owners; Anmar Perfumes is not affiliated with or endorsed by them.</span></div>
   </div>
 </footer>
 
@@ -950,7 +953,7 @@ header{background:rgba(124,86,49,.97)}
 <script>
 const WA='918369391731';
 /* PRICES — edit here. p = perfume (ml), a = attar (ml) */
-const PRICE={p:{10:249,20:399,30:699,50:899,100:1399},a:{3:299,6:399,12:549}};
+const PRICE={p:{10:299,20:499,30:799,50:949,100:1799},a:{3:299,6:399,12:549}};
 const FREE_ABOVE=499, DELIVERY=50; /* free delivery when the bag is Rs 499 or more, otherwise Rs 50 */
 function ship(sub){return sub>0&&sub<FREE_ABOVE?DELIVERY:0}
 const LBL={p:{10:'10 ml',20:'20 ml',30:'30 ml',50:'50 ml',100:'100 ml'},a:{3:'Pav tola · 3 ml',6:'Half tola · 6 ml',12:'1 tola · 12 ml'}};
@@ -1250,7 +1253,7 @@ function tick(){const now=new Date(),end=new Date(now);end.setHours(24,0,0,0);le
   const t=`<div><b>${z(h)}</b><small>hours</small></div><i>:</i><div><b>${z(m)}</b><small>mins</small></div><i>:</i><div><b>${z(x)}</b><small>secs</small></div>`;document.querySelectorAll('.dealT').forEach(e=>e.innerHTML=t)}
 function openDeal(){showModal(`${bgHTML(['amber','oud','saffron','rose','vanilla','coffee'],ONYX)}<button class="nm-x" onclick="closeNotes()" aria-label="Close">×</button><div class="nm-in"><div class="sale"><i></i><span class="saleName"></span></div><div class="live">Deal of the day</div><div class="nm-title">Buy any 3 fragrances</div><div class="dpr">${money(DEAL.price)}<s>${money(DEAL.was)}</s><em>SAVE ${money(DEAL.was-DEAL.price)}</em></div><div class="nm-line">Perfume 10 ml each, or attar pav tola each. Mix any three.</div><div class="tl">Today's deal ends in</div><div class="timer dealT"></div><div id="dealBox" style="margin-top:18px"></div></div>`);renderDeal();tick();paintSale()}
 // ---------- seasonal sale (separate from deal of the day): 2 x 50 ml or 2 x 100 ml perfume ----------
-const XS={30:1199,50:1499,100:1999};
+const XS={30:1299,50:1599,100:2499};
 const X={s:'50',f:['hawas','white-oud']};
 function renderSale(){const e=document.getElementById('saleBox');if(!e)return;const was=2*PRICE.p[X.s];
   e.innerHTML=`<div class="tog">${['30','50','100'].map(v=>`<button class="${X.s===v?'on':''}" onclick="X.s='${v}';renderSale()">2 × ${v} ml<br>${money(XS[v])}</button>`).join('')}</div>
@@ -1259,10 +1262,10 @@ function renderSale(){const e=document.getElementById('saleBox');if(!e)return;co
   <button class="btn gold" style="width:100%;justify-content:center" onclick="addSale()">Add to bag · ${money(XS[X.s])}</button>`}
 function openSale(){showModal(`${bgHTML(['amber','oud','saffron','rose','vanilla','coffee'],ONYX)}<button class="nm-x" onclick="closeNotes()" aria-label="Close">×</button>
   <div class="nm-in"><div class="sale"><i></i><span class="saleName"></span></div><div class="nm-title">Buy 2, save big</div>
-  <div class="nm-line">Any two perfumes: 30 ml for ${money(XS[30])}, 50 ml for ${money(XS[50])}, or 100 ml for ${money(XS[100])}.</div><div id="saleBox"></div></div>`);renderSale();paintSale();addFx(document.querySelector('#nmBox .nm-bg'),760,26)}
+  <div class="nm-line">Any two perfumes: 30 ml for ${money(XS[30])}, 50 ml for ${money(XS[50])}, or 100 ml for ${money(XS[100])}.</div><div class="freeA">🎁 Free attar with every offer</div><div id="saleBox"></div></div>`);renderSale();paintSale();addFx(document.querySelector('#nmBox .nm-bg'),760,26)}
 function addSale(){const names=X.f.map(id=>{const p=P.find(x=>x.id===id);return (p.insp?'Inspired by ':'')+p.name});
   const sn=SALES[new Date().getMonth()];const k='sale|'+X.s+'|'+X.f.join(',');
-  cart[k]=cart[k]||{name:sn+' · 2 × '+X.s+' ml',size:'Perfume '+X.s+' ml × 2: '+names.join(', '),price:XS[X.s],q:0};cart[k].q++;save();renderCart();closeNotes();toast('Sale offer added to bag');openCart()}
+  cart[k]=cart[k]||{name:sn+' · 2 × '+X.s+' ml',size:'Perfume '+X.s+' ml × 2: '+names.join(', ')+' + FREE attar',price:XS[X.s],q:0};cart[k].q++;save();renderCart();closeNotes();toast('Sale offer added · free attar included');openCart()}
 // ---------- fragrance not in our list ----------
 let REQ='50';
 function reqSize(v){REQ=v;document.querySelectorAll('#reqTog button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));const e=document.getElementById('reqP');if(e)e.textContent=money(PRICE.p[v])}
