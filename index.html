@@ -618,6 +618,12 @@ header{background:rgba(124,86,49,.97)}
  .mshop span{font-weight:600;font-size:11px;letter-spacing:1px;white-space:nowrap;opacity:.85}
  .hero .in{padding-top:18px}
 }
+.igb{width:40px;height:40px;flex:none;border-radius:50%;border:1.5px solid var(--gold2);color:var(--gold3);display:flex;align-items:center;justify-content:center;transition:.2s}
+.igb svg{width:21px;height:21px;display:block}
+.igb:hover{background:linear-gradient(135deg,var(--gold3),var(--gold),var(--gold2));color:var(--ink)}
+.igf{display:inline-flex;vertical-align:middle}.igf svg{width:20px;height:20px}
+@media(max-width:860px){.nav{gap:12px;padding:10px 14px}.igb{width:38px;height:38px}.logo{gap:9px}.logo .nm{font-size:20px;letter-spacing:5px}}
+@media(max-width:380px){.nav{gap:9px}.cartbtn{padding:8px 12px}.logo .nm{font-size:18px;letter-spacing:4px}}
 </style>
 </head>
 <body>
@@ -634,6 +640,7 @@ header{background:rgba(124,86,49,.97)}
       <a href="#top" onclick="openDeal()">Deal of the day</a><a href="#finder">Find your scent</a><a href="#shop">Collection</a><a href="#combos">Gifting</a><a href="#story">Our story</a><a href="#events">Exhibitions</a><a href="#contact">Contact</a>
     </nav>
     <button class="burger" onclick="document.getElementById('links').classList.toggle('open')">☰</button>
+    <a class="igb" href="https://instagram.com/anmar.perfumes" target="_blank" rel="noopener" aria-label="Anmar Perfumes on Instagram" title="@anmar.perfumes on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
     <button class="cartbtn" onclick="openCart()">BAG <span class="n" id="cartN">0</span></button>
   </div>
 </header>
@@ -813,7 +820,7 @@ header{background:rgba(124,86,49,.97)}
         <h4>ANMAR PERFUMES</h4>
         <div class="ital" style="font-size:19px;color:var(--gold3)">Imported feel. Desi deal.</div>
         <p style="margin-top:12px;max-width:380px">Alcohol-free attars &amp; perfumes made with imported oils. Free delivery above ₹499. UPI or cash on delivery.</p>
-        <a class="ig" href="https://instagram.com/anmar.perfumes" target="_blank" rel="noopener">◎ @anmar.perfumes</a>
+        <a class="ig" href="https://instagram.com/anmar.perfumes" target="_blank" rel="noopener"><span class="igf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></span> @anmar.perfumes</a>
       </div>
       <div>
         <h4>Order</h4>
@@ -826,7 +833,7 @@ header{background:rgba(124,86,49,.97)}
         Alcohol-free · Oil-based<br>Lasts 10–12 hours<br>Exchange if it doesn't last<br>Imported oils
       </div>
     </div>
-    <div class="fine">© <span id="yr"></span> Anmar Perfumes · Mumbai, India · <span style="opacity:.6">site v16.3</span><br><span style="display:inline-block;margin-top:8px;max-width:720px;line-height:1.6;letter-spacing:.3px">Fragrances marked “Inspired by” are our own alcohol-free blends created in the style of well-known scents. Those names and trademarks belong to their respective owners; Anmar Perfumes is not affiliated with or endorsed by them.</span></div>
+    <div class="fine">© <span id="yr"></span> Anmar Perfumes · Mumbai, India · <span style="opacity:.6">site v16.5</span><br><span style="display:inline-block;margin-top:8px;max-width:720px;line-height:1.6;letter-spacing:.3px">Fragrances marked “Inspired by” are our own alcohol-free blends created in the style of well-known scents. Those names and trademarks belong to their respective owners; Anmar Perfumes is not affiliated with or endorsed by them.</span></div>
   </div>
 </footer>
 
@@ -852,7 +859,7 @@ header{background:rgba(124,86,49,.97)}
       <label class="po" id="poUpi"><input type="radio" name="pay" value="upi" onchange="setPay('upi')"><div><b>Pay online</b><small>UPI ID or scan the QR</small></div></label>
       <label class="po" id="poCod"><input type="radio" name="pay" value="cod" onchange="setPay('cod')"><div><b>Cash on delivery</b><small>Pay when it arrives</small></div></label>
     </div>
-    <div class="upi" id="upiBox" style="display:none"><img src="img/upi-qr.png" alt="UPI QR code"><div><b>Scan to pay</b><small>or pay to this UPI ID</small><code>indianaamir756-2@okhdfcbank</code><small>Then send the payment screenshot with your order online.</small></div></div>
+    <div class="upi" id="upiBox" style="display:none"><img src="img/upi-qr.png" alt="UPI QR code"><div><b>Scan to pay</b><small>or pay to this UPI ID</small><code>indianaamir756-2@okhdfcbank</code><small>Then send us the payment screenshot on WhatsApp.</small></div></div>
     <div class="codn" id="codBox" style="display:none">You will pay in cash when your order is delivered.</div>
     <button class="btn wa" onclick="checkout()">Confirm order</button>
     <button class="cont" onclick="closeCart()">← Continue shopping</button>
