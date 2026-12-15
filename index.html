@@ -624,6 +624,10 @@ header{background:rgba(124,86,49,.97)}
 .igf{display:inline-flex;vertical-align:middle}.igf svg{width:20px;height:20px}
 @media(max-width:860px){.nav{gap:12px;padding:10px 14px}.igb{width:38px;height:38px}.logo{gap:9px}.logo .nm{font-size:20px;letter-spacing:5px}}
 @media(max-width:380px){.nav{gap:9px}.cartbtn{padding:8px 12px}.logo .nm{font-size:18px;letter-spacing:4px}}
+.wnote{background:#FFF8E5;border:1.5px solid var(--gold);border-radius:12px;padding:11px 13px;margin:0 0 10px;font-size:12.5px;line-height:1.5;color:var(--text)}
+.wnote b{color:#8A4B12}
+.osend.top{margin-top:12px;font-size:15px;background:rgba(0,0,0,.32);border-color:var(--gold2)}
+.osend.top b{color:var(--gold3)}
 </style>
 </head>
 <body>
@@ -833,7 +837,7 @@ header{background:rgba(124,86,49,.97)}
         Alcohol-free · Oil-based<br>Lasts 10–12 hours<br>Exchange if it doesn't last<br>Imported oils
       </div>
     </div>
-    <div class="fine">© <span id="yr"></span> Anmar Perfumes · Mumbai, India · <span style="opacity:.6">site v16.5</span><br><span style="display:inline-block;margin-top:8px;max-width:720px;line-height:1.6;letter-spacing:.3px">Fragrances marked “Inspired by” are our own alcohol-free blends created in the style of well-known scents. Those names and trademarks belong to their respective owners; Anmar Perfumes is not affiliated with or endorsed by them.</span></div>
+    <div class="fine">© <span id="yr"></span> Anmar Perfumes · Mumbai, India · <span style="opacity:.6">site v16.6</span><br><span style="display:inline-block;margin-top:8px;max-width:720px;line-height:1.6;letter-spacing:.3px">Fragrances marked “Inspired by” are our own alcohol-free blends created in the style of well-known scents. Those names and trademarks belong to their respective owners; Anmar Perfumes is not affiliated with or endorsed by them.</span></div>
   </div>
 </footer>
 
@@ -861,6 +865,7 @@ header{background:rgba(124,86,49,.97)}
     </div>
     <div class="upi" id="upiBox" style="display:none"><img src="img/upi-qr.png" alt="UPI QR code"><div><b>Scan to pay</b><small>or pay to this UPI ID</small><code>indianaamir756-2@okhdfcbank</code><small>Then send us the payment screenshot on WhatsApp.</small></div></div>
     <div class="codn" id="codBox" style="display:none">You will pay in cash when your order is delivered.</div>
+    <div class="wnote"><b>Please note:</b> after you tap Confirm order, WhatsApp opens with your order typed out. Your order is placed <b>only once you press Send</b> there.</div>
     <button class="btn wa" onclick="checkout()">Confirm order</button>
     <button class="cont" onclick="closeCart()">← Continue shopping</button>
     <div class="fine">Name on bottle available on every item (+₹30) · UPI or cash on delivery · Free delivery above ₹499</div>
@@ -1119,12 +1124,12 @@ function checkout(){
   const rows=keys.map(k=>{const c=cart[k];return `<div class="orow"><div><b>${esc(c.name)}</b><small>${esc(c.size)}${c.nm?' · Name: '+esc(c.nt.trim()):''} × ${c.q}</small></div><span>${money(unit(c)*c.q)}</span></div>`}).join('');
   closeCart();
   showModal(`${bgHTML(['amber','rose','vanilla','saffron','jasmine','oud'],ONYX)}<button class="nm-x" onclick="closeNotes()" aria-label="Close">×</button>
-  <div class="nm-in oc"><div class="tick">✓</div><div class="nm-fam">Thank you, ${esc(name.split(' ')[0])}</div><div class="nm-title">Order confirmed</div>
+  <div class="nm-in oc"><div class="tick">➜</div><div class="nm-fam">Thank you, ${esc(name.split(' ')[0])}</div><div class="nm-title">One last step</div>
+   <div class="osend top">Your order is placed <b>only once you press Send</b> on the WhatsApp message that just opened${PAY==='upi'?', with your payment screenshot':''}.</div>
    <div class="nm-line">Order no. <b>${ono}</b></div>
    <div class="obox">${rows}<div class="orow t"><div>Delivery</div><span>${sh?money(sh):'FREE'}</span></div><div class="orow t g"><div>Total</div><span>${money(tot+sh)}</span></div>
      <div class="oinfo"><b>Payment:</b> ${PAY==='upi'?'Online (UPI)':'Cash on delivery'}<br><b>Deliver to:</b> ${esc(name)}, ${esc(addr)} – ${esc(pin)}<br><b>Contact:</b> ${esc(phone)}</div></div>
-   <div class="osend">Your order details have opened in WhatsApp. Please press <b>Send</b> there so we receive it${PAY==='upi'?', and attach your payment screenshot':''}.</div>
-   <a class="btn gold" style="width:100%;justify-content:center;margin-top:12px" target="_blank" rel="noopener" href="${url}">Send order details again</a>
+   <a class="btn gold" style="width:100%;justify-content:center;margin-top:14px" target="_blank" rel="noopener" href="${url}">Open WhatsApp and send my order</a>
    <button class="cont" style="color:#FFF1CC;border-color:rgba(255,241,204,.6)" onclick="closeNotes()">Continue shopping</button></div>`);
   cart={};save();renderCart();
 }
