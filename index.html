@@ -768,6 +768,22 @@ header{background:rgba(124,86,49,.97)}
  .hcards .go{background:transparent!important;border:1.5px solid rgba(255,255,255,.8);color:#fff!important;font-weight:800;box-sizing:border-box;text-shadow:0 1px 3px rgba(0,0,0,.75),0 0 12px rgba(0,0,0,.45);box-shadow:none}
  .hcards:before{background:linear-gradient(180deg,rgba(52,32,14,.30) 0,rgba(52,32,14,.20) 50%,rgba(52,32,14,.34) 100%),url('img/hero-silk-720.jpg') center 22%/cover no-repeat}
 }
+.dr .ft .upi{flex-wrap:wrap}
+.shot{flex:1 1 100%;width:100%;text-align:center;border-top:1px dashed var(--line);padding-top:12px}
+.shot small{display:block;font-size:12px;color:var(--muted);margin-top:8px;line-height:1.45}
+.upl{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700;color:#4A2F17;background:#fff;border:1.5px dashed var(--gold);border-radius:12px;padding:12px 16px;width:100%;box-sizing:border-box}
+.upl:before{content:"";width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 16V5m0 0l-4 4m4-4l4 4M5 19h14' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 16V5m0 0l-4 4m4-4l4 4M5 19h14' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.shotrow{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:1.5px solid #1E8E4E;border-radius:12px;padding:8px 12px 8px 8px}
+.shotrow img,.dr .ft .upi .shotrow img{width:54px!important;height:54px!important;max-width:54px;object-fit:cover;border-radius:8px;flex:none;border:1px solid var(--line);margin:0}
+.shotrow b{display:block;font-size:13.5px;color:#1E8E4E}
+.lnk{font-size:12px;text-decoration:underline;cursor:pointer;color:var(--muted)}
+.pshot{margin-top:14px;padding:14px;border-radius:16px;background:rgba(255,255,255,.97);color:var(--text);text-align:center;display:grid;gap:10px}
+.pshot>b{font-family:'Marcellus',serif;font-weight:400;font-size:18px;color:var(--green)}
+.pshot small{font-size:12.5px;color:var(--muted);line-height:1.45}
+.pshot .btn{width:100%;justify-content:center}
+.shok{font-size:14px;font-weight:700;color:#1E8E4E}
+.shelp{display:none;font-size:12.5px;color:var(--muted);line-height:1.45;border-top:1px dashed var(--line);padding-top:9px}
+.shelp.on{display:block}
 </style>
 </head>
 <body>
@@ -1007,7 +1023,7 @@ header{background:rgba(124,86,49,.97)}
         Alcohol-free · Oil-based<br>Lasts 10–12 hours<br>Exchange if it doesn't last<br>Imported oils
       </div>
     </div>
-    <div class="fine">© <span id="yr"></span> Anmar Perfumes · Mumbai, India · <span style="opacity:.6">site v17.12</span><br><span style="display:inline-block;margin-top:8px;max-width:720px;line-height:1.6;letter-spacing:.3px">Fragrances marked “Inspired by” are our own alcohol-free blends created in the style of well-known scents. Those names and trademarks belong to their respective owners; Anmar Perfumes is not affiliated with or endorsed by them.</span></div>
+    <div class="fine">© <span id="yr"></span> Anmar Perfumes · Mumbai, India · <span style="opacity:.6">site v18.0</span><br><span style="display:inline-block;margin-top:8px;max-width:720px;line-height:1.6;letter-spacing:.3px">Fragrances marked “Inspired by” are our own alcohol-free blends created in the style of well-known scents. Those names and trademarks belong to their respective owners; Anmar Perfumes is not affiliated with or endorsed by them.</span></div>
   </div>
 </footer>
 
@@ -1033,10 +1049,10 @@ header{background:rgba(124,86,49,.97)}
       <label class="po" id="poUpi"><input type="radio" name="pay" value="upi" onchange="setPay('upi')"><div><b>Pay online</b><small>UPI ID or scan the QR</small></div></label>
       <label class="po" id="poCod"><input type="radio" name="pay" value="cod" onchange="setPay('cod')"><div><b>Cash on delivery</b><small>Pay when it arrives</small></div></label>
     </div>
-    <div class="upi" id="upiBox" style="display:none"><img src="img/upi-qr.png" alt="UPI QR code"><div><b>Scan to pay</b><small>or pay to this UPI ID</small><code>indianaamir756-2@okhdfcbank</code><small>Then send us the payment screenshot on WhatsApp.</small></div></div>
+    <div class="upi" id="upiBox" style="display:none"><img src="img/upi-qr.png" alt="UPI QR code"><div><b>Scan to pay</b><small>or pay to this UPI ID</small><code>indianaamir756-2@okhdfcbank</code><small>After paying, upload your payment screenshot below.</small></div><div class="shot" id="shotBox"></div></div>
     <div class="codn" id="codBox" style="display:none">You will pay in cash when your order is delivered.</div>
     <button class="btn wa" onclick="checkout()">Confirm order</button>
-    <div class="wbr">(You will be routed to WhatsApp. Please <b>send the message</b> to confirm your order.)</div>
+    <div class="wbr">Next, you will send your order to us on WhatsApp. <b>Your order is confirmed once that message is sent.</b></div>
     <button class="cont" onclick="closeCart()">← Continue shopping</button>
     <div class="fine">Delivery in 5–7 days · Name on bottle available on every item (+₹30) · UPI or cash on delivery · Free delivery above ₹499</div>
   </div>
@@ -1298,22 +1314,55 @@ function checkout(){
     const f=el(bad[0][0]);if(f.scrollIntoView)f.scrollIntoView({behavior:'smooth',block:'center'});if(f.focus)f.focus({preventScroll:true});toast(bad.length===1&&bad[0][0]==='pm'?'Please choose a payment mode':'Please complete the delivery details');return}
   el('cErr').textContent='';
   let tot=0;const lines=keys.map(k=>{const c=cart[k];tot+=unit(c)*c.q;return `• ${c.name} (${c.size}${c.nm?' · Name on bottle: '+c.nt.trim():''}) x${c.q} — ₹${unit(c)*c.q}`});
-  const sh=ship(tot);const msg=`Assalamu alaikum Anmar Perfumes, order karna hai:\n\n${lines.join('\n')}\n\nSubtotal: ₹${tot}\nDelivery: ${sh?'₹'+sh:'FREE'}\nTotal: ₹${tot+sh}\n\nName: ${name}\nContact: ${phone}\nAddress: ${addr}\nPin code: ${pin}\n\nPayment: ${PAY==='upi'?'Online (UPI) — screenshot bhej raha/rahi hoon':'Cash on Delivery'}`;
+  const sh=ship(tot);
   const now=new Date(),ono='AN'+String(now.getFullYear()).slice(2)+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0')+'-'+Math.floor(1000+Math.random()*9000);
-  const url='https://wa.me/'+WA+'?text='+encodeURIComponent('Order no: '+ono+'\n'+msg);
-  window.open(url,'_blank');
+  const msg=`Dear Anmar Perfumes,\nMy next fragrance is now your responsibility.\n\nOrder no: ${ono}\n\n${lines.join('\n')}\n\nSubtotal: ₹${tot}\nDelivery: ${sh?'₹'+sh:'FREE'}\nTotal: ₹${tot+sh}\n\nName: ${name}\nContact: ${phone}\nAddress: ${addr}\nPin code: ${pin}\n\nPayment: ${PAY==='upi'?'Online (UPI). Payment screenshot to follow in my next message.':'Cash on Delivery'}`;
   const rows=keys.map(k=>{const c=cart[k];return `<div class="orow"><div><b>${esc(c.name)}</b><small>${esc(c.size)}${c.nm?' · Name: '+esc(c.nt.trim()):''} × ${c.q}</small></div><span>${money(unit(c)*c.q)}</span></div>`}).join('');
-  closeCart();
-  showModal(`${bgHTML(['amber','rose','vanilla','saffron','jasmine','oud'],ONYX)}<button class="nm-x" onclick="closeNotes()" aria-label="Close">×</button>
-  <div class="nm-in oc"><div class="tick">➜</div><div class="nm-fam">Thank you, ${esc(name.split(' ')[0])}</div><div class="nm-title">One last step</div>
-   <div class="osend top">Your order is placed <b>only once you press Send</b> on the WhatsApp message that just opened${PAY==='upi'?', with your payment screenshot':''}.</div>
-   <div class="nm-line">Order no. <b>${ono}</b></div>
-   <div class="obox">${rows}<div class="orow t"><div>Delivery</div><span>${sh?money(sh):'FREE'}</span></div><div class="orow t g"><div>Total</div><span>${money(tot+sh)}</span></div>
-     <div class="oinfo"><b>Payment:</b> ${PAY==='upi'?'Online (UPI)':'Cash on delivery'}<br><b>Deliver to:</b> ${esc(name)}, ${esc(addr)} – ${esc(pin)}<br><b>Contact:</b> ${esc(phone)}</div></div>
-   <a class="btn gold" style="width:100%;justify-content:center;margin-top:14px" target="_blank" rel="noopener" href="${url}">Open WhatsApp and send my order</a>
-   <button class="cont" style="color:#FFF1CC;border-color:rgba(255,241,204,.6)" onclick="closeNotes()">Continue shopping</button></div>`);
-  cart={};save();renderCart();
+  ORD={ono,msg,first:esc(name.split(' ')[0]),pay:PAY,stage:1,ts:Date.now(),
+    box:`${rows}<div class="orow t"><div>Delivery</div><span>${sh?money(sh):'FREE'}</span></div><div class="orow t g"><div>Total</div><span>${money(tot+sh)}</span></div><div class="oinfo"><b>Payment:</b> ${PAY==='upi'?'Online (UPI)':'Cash on delivery'}<br><b>Deliver to:</b> ${esc(name)}, ${esc(addr)} – ${esc(pin)}<br><b>Contact:</b> ${esc(phone)}</div>`};
+  saveOrd();closeCart();orderCard();
 }
+// ---------- order card (ours), WhatsApp hand-off, payment screenshot ----------
+let ORD=null,SHOT='';
+const MOB=/Android|iPhone|iPad|iPod/i.test((typeof navigator!=='undefined'&&navigator.userAgent)||'');
+function saveOrd(){try{if(ORD)localStorage.setItem('anmOrd',JSON.stringify(ORD));else localStorage.removeItem('anmOrd')}catch(e){}}
+function waOpen(text){const u='https://wa.me/'+WA+'?text='+encodeURIComponent(text);if(MOB)location.href=u;else window.open(u,'_blank')}
+function waSend(){if(!ORD)return;
+  if(ORD.stage===1){ORD.stage=2;ORD.ts=Date.now();saveOrd();cart={};save();renderCart()}
+  orderCard();waOpen(ORD.msg)}
+function ordClose(){if(ORD&&ORD.stage===2){ORD=null;saveOrd();SHOT='';try{sessionStorage.removeItem('anmShot')}catch(e){}renderShot()}closeNotes()}
+function ordBack(){closeNotes();openCart()}
+function shotHTML(inCard){
+  if(SHOT)return `<div class="shotrow"><img src="${SHOT}" alt="Payment screenshot"><div><b>Screenshot added ✓</b><label class="lnk">Change<input type="file" accept="image/*" onchange="shotPick(this)" hidden></label></div></div>`;
+  return `<label class="upl"><input type="file" accept="image/*" onchange="shotPick(this)" hidden>${inCard?'Add payment screenshot':'Upload payment screenshot'}</label>`}
+function renderShot(){const e=document.getElementById('shotBox');if(e)e.innerHTML=shotHTML(false)+(SHOT?'':'<small>Paid already? Add the screenshot here. After you send your order, one tap sends it to us on WhatsApp.</small>')}
+function shotPick(inp){const f=inp.files&&inp.files[0];if(!f)return;
+  const done=d=>{SHOT=d;try{sessionStorage.setItem('anmShot',d)}catch(e){}renderShot();if(ORD&&document.getElementById('nov').classList.contains('on'))orderCard();toast('Payment screenshot added')};
+  const rd=new FileReader();rd.onload=()=>{const im=new Image();
+    im.onload=()=>{try{const m=1500,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);done(c.toDataURL('image/jpeg',.84))}catch(e){done(rd.result)}};
+    im.onerror=()=>toast('Could not read that image. Please try a screenshot or photo.');im.src=rd.result};rd.readAsDataURL(f)}
+function shotFile(){const a=SHOT.split(','),bin=atob(a[1]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new File([u],'Anmar-payment-'+(ORD?ORD.ono:'screenshot')+'.jpg',{type:'image/jpeg'})}
+async function shotShare(){if(!SHOT)return;let f=null;try{f=shotFile()}catch(e){}
+  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Payment screenshot',text:'Payment screenshot for order '+(ORD?ORD.ono:'')});if(ORD){ORD.shared=1;saveOrd();orderCard()}}catch(e){}}
+  else{const n=document.getElementById('shotHelp');if(n)n.classList.add('on')}}
+function orderCard(){if(!ORD)return;const o=ORD,up=o.pay==='upi';
+  const head=o.stage===1
+   ?`<div class="tick">➜</div><div class="nm-fam">Almost there, ${o.first}</div><div class="nm-title">One step to go</div>
+     <div class="osend top">Your order will be confirmed once you send the message on WhatsApp. It is already written for you; just press <b>Send</b>.</div>`
+   :`<div class="tick">✓</div><div class="nm-fam">Thank you, ${o.first}</div><div class="nm-title">Your order is on its way to us</div>
+     <div class="osend top">Once your WhatsApp message is sent, we have your order. We will confirm it on WhatsApp shortly.</div>`;
+  const pay=!up||o.stage===1?'':`<div class="pshot"><b>Payment screenshot</b>
+     ${o.shared?'<div class="shok">Screenshot shared ✓ Thank you.</div>':SHOT?shotHTML(true)+'<button class="btn gold" onclick="shotShare()">Send payment screenshot</button><small>Choose WhatsApp, then Anmar Perfumes.</small>':'<small>Add your payment screenshot and send it to us in one tap.</small>'+shotHTML(true)}
+     <div class="shelp${SHOT||o.shared?'':' on'}" id="shotHelp">You can also attach it yourself in the same WhatsApp chat: tap the attach icon, then Gallery.</div></div>`;
+  const foot=o.stage===1
+   ?`<button class="btn gold" style="width:100%;justify-content:center;margin-top:14px" onclick="waSend()">Send my order on WhatsApp</button>
+     <button class="cont" style="color:#FFF1CC;border-color:rgba(255,241,204,.6)" onclick="ordBack()">← Back to bag</button>`
+   :`<button class="cont" style="color:#FFF1CC;border-color:rgba(255,241,204,.6)" onclick="waSend()">WhatsApp did not open? Send again</button>
+     <button class="btn gold" style="width:100%;justify-content:center;margin-top:10px" onclick="ordClose()">Done</button>`;
+  showModal(`${bgHTML(['amber','rose','vanilla','saffron','jasmine','oud'],ONYX)}<button class="nm-x" onclick="ordClose()" aria-label="Close">×</button>
+  <div class="nm-in oc">${head}<div class="nm-line">Order no. <b>${o.ono}</b></div>${pay}<div class="obox">${o.box}</div>${foot}</div>`)}
+try{SHOT=sessionStorage.getItem('anmShot')||''}catch(e){}
+try{const o=JSON.parse(localStorage.getItem('anmOrd')||'null');if(o&&o.stage===2&&Date.now()-o.ts<30*60*1000)ORD=o;else if(o)localStorage.removeItem('anmOrd')}catch(e){}
 // ---------- deal of the day ----------
 /* seasonal sale name by month (Jan..Dec) — edit freely; Eid months shift every year */
 const SALES=['New Year Sale','Valentine\'s Sale','Eid Sale','Summer Sale','Bakri Eid Sale','Monsoon Sale','Monsoon Sale','Festive Sale','Wedding Season Sale','Diwali Sale','Wedding Season Sale','Christmas Sale'];
@@ -1390,13 +1439,14 @@ function addReq(){const e=document.getElementById('reqName'),v=(e.value||'').tri
 // ---------- enquiry ----------
 function sendEnq(){const g=id=>(document.getElementById(id).value||'').trim();
   const msg=`Assalamu alaikum Anmar Perfumes, enquiry:\n\nOccasion: ${g('eOcc')}\nName: ${g('eName')||'-'}\nApprox quantity: ${g('eQty')||'-'}\nEvent date: ${g('eDate')||'-'}\nDetails: ${g('eMsg')||'-'}`;
-  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank')}
+  waOpen(msg)}
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
 
 // ---------- init ----------
 {const w=document.getElementById('heroWm');if(w){let g='';for(let i=0;i<26;i++){const r=Math.random,a=(r()-.5)*1.9,d=110+r()*300;g+=`<span style="--dx:${(Math.sin(a)*d).toFixed(0)}px;--dy:${(-Math.cos(a)*d).toFixed(0)}px;--s:${(9+r()*15).toFixed(0)}px;--t:${(3+r()*3.5).toFixed(1)}s;--dl:${(-r()*6).toFixed(1)}s">${['✦','✧','✦','·','✦'][i%5]}</span>`}
   w.innerHTML=document.getElementById('heroEmb').innerHTML.replace(/hg/g,'wg')+'<div class="gl">'+g+'</div>'}}
-renderFilters();renderGrid();renderCart();
+renderFilters();renderGrid();renderCart();renderShot();if(ORD)orderCard();
+if(window.addEventListener)window.addEventListener('pageshow',ev=>{if(ev.persisted&&ORD&&ORD.stage===2)orderCard()});
 {const br=document.getElementById('bestRow');if(br)br.innerHTML=BEST.map(n=>P.find(p=>p.name===n)).filter(Boolean).map(p=>`<button class="b6" onclick="openNotes('${p.id}')"><img src="img/bottle-sq-400.jpg" alt="" loading="lazy"><span>${p.insp?'<i>Inspired by</i>':''}<b>${p.name}</b><small>${FAML[p.fam]}</small><em>from ${money(Math.min(PRICE.p[10],PRICE.a[3]))}</em></span></button>`).join('')+`<a class="b6 all" href="#shop"><span><b>View all ${P.length}</b><small>fragrances</small><em>Shop the collection →</em></span></a>`}
 {const bf=document.getElementById('bagFab'),sc=()=>{if(bf)bf.classList.toggle('show',(window.scrollY||document.documentElement.scrollTop||0)>420)};if(window.addEventListener)window.addEventListener('scroll',sc,{passive:true});sc()}renderDeal();tick();setInterval(tick,1000);paintSale();reqSize('50');
 {const ne=document.getElementById('navEmb');if(ne)ne.innerHTML=document.getElementById('heroEmb').innerHTML.replace(/hg/g,'ng')}
