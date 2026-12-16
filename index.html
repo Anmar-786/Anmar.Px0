@@ -730,6 +730,22 @@ header{background:rgba(124,86,49,.97)}
  .dset .go{width:100%;text-align:center;box-sizing:border-box}
  .rset .btn{width:100%;font-size:11px;padding:13px 10px}
 }
+.hcol{display:flex;flex-direction:column;gap:12px;width:100%;min-width:0}
+.hset{display:flex;align-items:center;gap:12px;box-sizing:border-box;cursor:pointer;border:1.5px solid rgba(227,194,118,.7);border-radius:16px;padding:10px 12px 10px 14px;background:linear-gradient(120deg,rgba(74,47,23,.90),rgba(124,86,49,.86));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:.2s}
+.hset:hover{border-color:var(--gold3);box-shadow:0 0 0 5px rgba(207,163,73,.14)}
+.hset .hl{flex:1 1 auto;min-width:0}
+.hset .hl small{display:block;font-size:9.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold3);line-height:1.2}
+.hset .hl b{display:block;font-family:'Marcellus',serif;font-weight:400;font-size:17px;color:#fff;margin-top:3px;line-height:1.1;white-space:nowrap}
+.hset .hp em{font-size:23px}.hset .hp s{font-size:12.5px}
+.hset .ar{flex:none;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:var(--ink);background:linear-gradient(135deg,var(--gold3),var(--gold),var(--gold2))}
+@media(min-width:861px){
+ .hcol{flex:0 0 auto;width:auto;gap:10px}
+ .hcol .hdeal,.hcol .hset{width:100%}
+}
+@media(max-width:860px){
+ .hcards .hset{background:rgba(44,27,12,.60);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);box-shadow:0 10px 30px rgba(20,10,2,.35)}
+}
+@media(max-width:380px){.hset .hl b{font-size:15.5px}.hset .hp em{font-size:21px}.hset .hp s{display:none}}
 </style>
 </head>
 <body>
@@ -762,7 +778,7 @@ header{background:rgba(124,86,49,.97)}
       <div class="so"><div><small>Buy 2 × 30 ml</small><em>₹1,299</em><s>₹1,598</s></div><div><small>Buy 2 × 50 ml</small><em>₹1,599</em><s>₹1,898</s></div><div><small>Buy 2 × 100 ml</small><em>₹2,499</em><s>₹3,598</s></div><span class="go">Shop sale →</span></div>
       <div class="freeA">🎁 Free attar with every offer</div>
     </div>
-    <div class="hdeal" onclick="openDeal()">
+    <div class="hcol"><div class="hdeal" onclick="openDeal()">
       <div class="hrow">
         <div class="hl"><small>Deal of the day</small><b>Any 3 fragrances</b></div>
         <div class="hp"><em>₹599</em><s>₹750</s></div>
@@ -772,6 +788,11 @@ header{background:rgba(124,86,49,.97)}
         <span class="go">Grab deal →</span>
       </div>
     </div>
+    <div class="hset" onclick="openSet()">
+      <div class="hl"><small>New · Discovery set</small><b>Try any 5 fragrances</b></div>
+      <div class="hp"><em>₹999</em><s>₹1,495</s></div>
+      <span class="ar" aria-hidden="true">→</span>
+    </div></div>
     </div>
     <div class="eyebrow">Imported Oils · Alcohol-free</div>
     <h1>Khushbu jo<br><span>aapki pehchaan</span> baney.</h1>
@@ -964,7 +985,7 @@ header{background:rgba(124,86,49,.97)}
         Alcohol-free · Oil-based<br>Lasts 10–12 hours<br>Exchange if it doesn't last<br>Imported oils
       </div>
     </div>
-    <div class="fine">© <span id="yr"></span> Anmar Perfumes · Mumbai, India · <span style="opacity:.6">site v17.8</span><br><span style="display:inline-block;margin-top:8px;max-width:720px;line-height:1.6;letter-spacing:.3px">Fragrances marked “Inspired by” are our own alcohol-free blends created in the style of well-known scents. Those names and trademarks belong to their respective owners; Anmar Perfumes is not affiliated with or endorsed by them.</span></div>
+    <div class="fine">© <span id="yr"></span> Anmar Perfumes · Mumbai, India · <span style="opacity:.6">site v17.9</span><br><span style="display:inline-block;margin-top:8px;max-width:720px;line-height:1.6;letter-spacing:.3px">Fragrances marked “Inspired by” are our own alcohol-free blends created in the style of well-known scents. Those names and trademarks belong to their respective owners; Anmar Perfumes is not affiliated with or endorsed by them.</span></div>
   </div>
 </footer>
 
