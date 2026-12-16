@@ -685,6 +685,13 @@ header{background:rgba(124,86,49,.97)}
 }
 .freeA{margin-top:9px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:#FFE9A8;text-align:center;background:rgba(227,194,118,.16);border:1px dashed rgba(227,194,118,.7);border-radius:999px;padding:6px 10px;position:relative;z-index:1}
 .nm-in .freeA{margin:10px 0 4px}
+.trust .wrap{display:grid;grid-template-columns:repeat(3,max-content);justify-content:center;gap:14px 64px;padding:26px 22px}
+.trust span{white-space:nowrap;text-align:left}
+@media(max-width:860px){
+ .bar{display:none}
+ .trust .wrap{grid-template-columns:max-content;gap:11px;padding:24px 22px;font-size:11.5px}
+}
+@media(min-width:861px){.links{gap:20px;font-size:11.5px;letter-spacing:1.2px;align-items:center}.links a{text-align:center;line-height:1.35}.links a[href="#finder"]{min-width:150px}}
 </style>
 </head>
 <body>
@@ -698,7 +705,7 @@ header{background:rgba(124,86,49,.97)}
       <div><div class="nm">ANMAR</div><div class="tg">PERFUMES</div></div>
     </a>
     <nav class="links" id="links">
-      <a href="#top" onclick="openDeal()">Deal of the day</a><a href="#finder">Find your scent</a><a href="#shop">Collection</a><a href="#combos">Gifting</a><a href="#story">Our story</a><a href="#events">Exhibitions</a><a href="#contact">Contact</a>
+      <a href="#top" onclick="openDeal()">Deal of the day</a><a href="#finder">Find your comfort fragrance</a><a href="#shop">Collection</a><a href="#combos">Gifting</a><a href="#story">Our story</a><a href="#events">Exhibitions</a><a href="#contact">Contact</a>
     </nav>
     <button class="burger" onclick="document.getElementById('links').classList.toggle('open')">☰</button>
     <a class="igb" href="https://instagram.com/anmar.perfumes" target="_blank" rel="noopener" aria-label="Anmar Perfumes on Instagram" title="@anmar.perfumes on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
@@ -733,17 +740,15 @@ header{background:rgba(124,86,49,.97)}
     <div class="tag">Imported feel. Desi deal.</div>
     <p>Attars and perfumes made with imported oils, built for Indian weather, and guaranteed to last.</p>
     <div class="cta">
-      <a class="btn gold" href="#finder">Find your scent</a>
+      <a class="btn gold" href="#finder">Find your comfort fragrance</a>
       <a class="btn ghost" href="#shop">Shop the collection</a>
-      <button class="btn ghost" onclick="openGift()">🎁 Gift your loved one</button>
+      <button class="btn ghost" onclick="openGift()">🎁 Customised fragrance gift</button>
     </div>
   </div>
 
 </section>
 
-<div class="trust"><div class="wrap">
-  <span><b>✦</b>500+ orders in 6 months</span><span><b>✦</b>Alcohol-free</span><span><b>✦</b>Lasts 10–12 hrs</span><span><b>✦</b>Exchange guarantee</span><span><b>✦</b>Delivered in 5–7 days, all India</span><span><b>✦</b>Imported oils</span>
-</div></div>
+
 
 <!-- BESTSELLERS -->
 <section id="best" class="center best">
@@ -886,6 +891,10 @@ header{background:rgba(124,86,49,.97)}
   </div>
 </section>
 
+<div class="trust"><div class="wrap">
+  <span><b>✦</b>500+ orders in 6 months</span><span><b>✦</b>Alcohol-free</span><span><b>✦</b>Lasts 10–12 hrs</span><span><b>✦</b>Exchange guarantee</span><span><b>✦</b>Delivered in 5–7 days, all India</span><span><b>✦</b>Imported oils</span>
+</div></div>
+
 <footer id="contact">
   <div class="wrap">
     <div class="cols">
@@ -906,7 +915,7 @@ header{background:rgba(124,86,49,.97)}
         Alcohol-free · Oil-based<br>Lasts 10–12 hours<br>Exchange if it doesn't last<br>Imported oils
       </div>
     </div>
-    <div class="fine">© <span id="yr"></span> Anmar Perfumes · Mumbai, India · <span style="opacity:.6">site v17.4</span><br><span style="display:inline-block;margin-top:8px;max-width:720px;line-height:1.6;letter-spacing:.3px">Fragrances marked “Inspired by” are our own alcohol-free blends created in the style of well-known scents. Those names and trademarks belong to their respective owners; Anmar Perfumes is not affiliated with or endorsed by them.</span></div>
+    <div class="fine">© <span id="yr"></span> Anmar Perfumes · Mumbai, India · <span style="opacity:.6">site v17.6</span><br><span style="display:inline-block;margin-top:8px;max-width:720px;line-height:1.6;letter-spacing:.3px">Fragrances marked “Inspired by” are our own alcohol-free blends created in the style of well-known scents. Those names and trademarks belong to their respective owners; Anmar Perfumes is not affiliated with or endorsed by them.</span></div>
   </div>
 </footer>
 
@@ -1123,7 +1132,7 @@ function renderGift(){
   const p=P.find(x=>x.id===G.id);
   showModal(`${bgHTML(['rose','vanilla','amber','jasmine','saffron','musk'],ONYX)}
   <button class="nm-x" onclick="closeNotes()" aria-label="Close">×</button>
-  <div class="nm-in"><div class="nm-fam">Gifting</div><div class="nm-title">Gift your loved one</div>
+  <div class="nm-in"><div class="nm-fam">Gifting</div><div class="nm-title">Customised fragrance gift</div>
    <div class="nm-line">Choose the fragrance, the size and how you want it personalised.</div>
    <div class="gf">
     <div><label class="l">1 · Fragrance</label><select onchange="gset('id',this.value)">${FAMS.slice(1).map(([k,l])=>`<optgroup label="${l}">${P.filter(x=>x.fam===k).map(x=>`<option value="${x.id}" ${x.id===G.id?'selected':''}>${x.insp?'Inspired by ':''}${x.name}</option>`).join('')}</optgroup>`).join('')}</select>
