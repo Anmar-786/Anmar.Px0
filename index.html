@@ -784,6 +784,7 @@ header{background:rgba(124,86,49,.97)}
 .shok{font-size:14px;font-weight:700;color:#1E8E4E}
 .shelp{display:none;font-size:12.5px;color:var(--muted);line-height:1.45;border-top:1px dashed var(--line);padding-top:9px}
 .shelp.on{display:block}
+#cBtn:disabled{opacity:.7;cursor:progress}
 </style>
 </head>
 <body>
@@ -1023,7 +1024,7 @@ header{background:rgba(124,86,49,.97)}
         Alcohol-free · Oil-based<br>Lasts 10–12 hours<br>Exchange if it doesn't last<br>Imported oils
       </div>
     </div>
-    <div class="fine">© <span id="yr"></span> Anmar Perfumes · Mumbai, India · <span style="opacity:.6">site v18.0</span><br><span style="display:inline-block;margin-top:8px;max-width:720px;line-height:1.6;letter-spacing:.3px">Fragrances marked “Inspired by” are our own alcohol-free blends created in the style of well-known scents. Those names and trademarks belong to their respective owners; Anmar Perfumes is not affiliated with or endorsed by them.</span></div>
+    <div class="fine">© <span id="yr"></span> Anmar Perfumes · Mumbai, India · <span style="opacity:.6">site v18.2</span><br><span style="display:inline-block;margin-top:8px;max-width:720px;line-height:1.6;letter-spacing:.3px">Fragrances marked “Inspired by” are our own alcohol-free blends created in the style of well-known scents. Those names and trademarks belong to their respective owners; Anmar Perfumes is not affiliated with or endorsed by them.</span></div>
   </div>
 </footer>
 
@@ -1051,7 +1052,7 @@ header{background:rgba(124,86,49,.97)}
     </div>
     <div class="upi" id="upiBox" style="display:none"><img src="img/upi-qr.png" alt="UPI QR code"><div><b>Scan to pay</b><small>or pay to this UPI ID</small><code>indianaamir756-2@okhdfcbank</code><small>After paying, upload your payment screenshot below.</small></div><div class="shot" id="shotBox"></div></div>
     <div class="codn" id="codBox" style="display:none">You will pay in cash when your order is delivered.</div>
-    <button class="btn wa" onclick="checkout()">Confirm order</button>
+    <button class="btn wa" id="cBtn" onclick="checkout()">Confirm order</button>
     <div class="wbr">Next, you will send your order to us on WhatsApp. <b>Your order is confirmed once that message is sent.</b></div>
     <button class="cont" onclick="closeCart()">← Continue shopping</button>
     <div class="fine">Delivery in 5–7 days · Name on bottle available on every item (+₹30) · UPI or cash on delivery · Free delivery above ₹499</div>
@@ -1312,16 +1313,31 @@ function checkout(){
   if(!PAY)bad.push(['pm','a payment mode']);
   if(bad.length){bad.forEach(([id])=>el(id).classList.add('bad'));el('cErr').textContent='Please '+(bad.length===1&&bad[0][0]==='pm'?'choose a payment mode':'enter '+bad.filter(b=>b[0]!=='pm').map(b=>b[1]).join(', ')+(PAY?'':' and choose a payment mode'))+'.';
     const f=el(bad[0][0]);if(f.scrollIntoView)f.scrollIntoView({behavior:'smooth',block:'center'});if(f.focus)f.focus({preventScroll:true});toast(bad.length===1&&bad[0][0]==='pm'?'Please choose a payment mode':'Please complete the delivery details');return}
+  if(PAY==='upi'&&CLD_ON()&&!SHOT){el('cErr').textContent='Please upload your payment screenshot.';const sb=el('shotBox');if(sb&&sb.scrollIntoView)sb.scrollIntoView({behavior:'smooth',block:'center'});toast('Please upload your payment screenshot');return}
+  if(BUSY)return;
   el('cErr').textContent='';
   let tot=0;const lines=keys.map(k=>{const c=cart[k];tot+=unit(c)*c.q;return `• ${c.name} (${c.size}${c.nm?' · Name on bottle: '+c.nt.trim():''}) x${c.q} — ₹${unit(c)*c.q}`});
   const sh=ship(tot);
   const now=new Date(),ono='AN'+String(now.getFullYear()).slice(2)+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0')+'-'+Math.floor(1000+Math.random()*9000);
-  const msg=`Dear Anmar Perfumes,\nMy next fragrance is now your responsibility.\n\nOrder no: ${ono}\n\n${lines.join('\n')}\n\nSubtotal: ₹${tot}\nDelivery: ${sh?'₹'+sh:'FREE'}\nTotal: ₹${tot+sh}\n\nName: ${name}\nContact: ${phone}\nAddress: ${addr}\nPin code: ${pin}\n\nPayment: ${PAY==='upi'?'Online (UPI). Payment screenshot to follow in my next message.':'Cash on Delivery'}`;
   const rows=keys.map(k=>{const c=cart[k];return `<div class="orow"><div><b>${esc(c.name)}</b><small>${esc(c.size)}${c.nm?' · Name: '+esc(c.nt.trim()):''} × ${c.q}</small></div><span>${money(unit(c)*c.q)}</span></div>`}).join('');
-  ORD={ono,msg,first:esc(name.split(' ')[0]),pay:PAY,stage:1,ts:Date.now(),
-    box:`${rows}<div class="orow t"><div>Delivery</div><span>${sh?money(sh):'FREE'}</span></div><div class="orow t g"><div>Total</div><span>${money(tot+sh)}</span></div><div class="oinfo"><b>Payment:</b> ${PAY==='upi'?'Online (UPI)':'Cash on delivery'}<br><b>Deliver to:</b> ${esc(name)}, ${esc(addr)} – ${esc(pin)}<br><b>Contact:</b> ${esc(phone)}</div>`};
-  saveOrd();closeCart();orderCard();
+  const pay=PAY,build=u=>{
+    const msg=`Dear Anmar Perfumes,\nMy next fragrance is now your responsibility.\n\nOrder no: ${ono}\n\n${lines.join('\n')}\n\nSubtotal: ₹${tot}\nDelivery: ${sh?'₹'+sh:'FREE'}\nTotal: ₹${tot+sh}\n\nName: ${name}\nContact: ${phone}\nAddress: ${addr}\nPin code: ${pin}\n\nPayment: ${pay==='upi'?(u?'Paid online (UPI)\nPayment screenshot: '+u:'Online (UPI). Payment screenshot to follow in my next message.'):'Cash on Delivery'}`;
+    ORD={ono,msg,first:esc(name.split(' ')[0]),pay,shotUrl:u||'',stage:1,ts:Date.now(),
+      box:`${rows}<div class="orow t"><div>Delivery</div><span>${sh?money(sh):'FREE'}</span></div><div class="orow t g"><div>Total</div><span>${money(tot+sh)}</span></div><div class="oinfo"><b>Payment:</b> ${pay==='upi'?'Online (UPI)'+(u?' · screenshot attached':''):'Cash on delivery'}<br><b>Deliver to:</b> ${esc(name)}, ${esc(addr)} – ${esc(pin)}<br><b>Contact:</b> ${esc(phone)}</div>`};
+    saveOrd();closeCart();orderCard()};
+  if(pay==='upi'&&CLD_ON()&&SHOT){busy(true);shotUpload().then(u=>{busy(false);build(u)}).catch(()=>{busy(false);build('')})}
+  else build('');
 }
+// ---------- one-message payment screenshot: the picture is uploaded and its link goes inside the order message ----------
+// Fill in both values (free Cloudinary account: cloud name + an UNSIGNED upload preset) to switch this on.
+const CLD={cloud:'dt1vgync',preset:'Anmar Perfumes'};
+let BUSY=false;
+function CLD_ON(){return !!(CLD.cloud&&CLD.preset&&typeof fetch!=='undefined'&&typeof FormData!=='undefined')}
+function busy(on){BUSY=on;const b=document.getElementById('cBtn');if(b){b.disabled=on;b.textContent=on?'Attaching your screenshot…':'Confirm order'}}
+function shotUpload(){return new Promise((res,rej)=>{if(!CLD_ON()||!SHOT)return rej(new Error('off'));
+  const fd=new FormData();fd.append('file',SHOT);fd.append('upload_preset',CLD.preset);
+  const t=setTimeout(()=>rej(new Error('timeout')),25000);
+  fetch('https://api.cloudinary.com/v1_1/'+CLD.cloud+'/image/upload',{method:'POST',body:fd}).then(r=>r.json()).then(j=>{clearTimeout(t);j&&j.secure_url?res(j.secure_url):rej(new Error('no url'))}).catch(e=>{clearTimeout(t);rej(e)})})}
 // ---------- order card (ours), WhatsApp hand-off, payment screenshot ----------
 let ORD=null,SHOT='';
 const MOB=/Android|iPhone|iPad|iPod/i.test((typeof navigator!=='undefined'&&navigator.userAgent)||'');
@@ -1335,7 +1351,7 @@ function ordBack(){closeNotes();openCart()}
 function shotHTML(inCard){
   if(SHOT)return `<div class="shotrow"><img src="${SHOT}" alt="Payment screenshot"><div><b>Screenshot added ✓</b><label class="lnk">Change<input type="file" accept="image/*" onchange="shotPick(this)" hidden></label></div></div>`;
   return `<label class="upl"><input type="file" accept="image/*" onchange="shotPick(this)" hidden>${inCard?'Add payment screenshot':'Upload payment screenshot'}</label>`}
-function renderShot(){const e=document.getElementById('shotBox');if(e)e.innerHTML=shotHTML(false)+(SHOT?'':'<small>Paid already? Add the screenshot here. After you send your order, one tap sends it to us on WhatsApp.</small>')}
+function renderShot(){const e=document.getElementById('shotBox');if(e)e.innerHTML=shotHTML(false)+(SHOT?'':'<small>'+(CLD_ON()?'Paid? Add your payment screenshot here. It goes to us together with your order, in one message.':'Paid already? Add the screenshot here. After you send your order, one tap sends it to us on WhatsApp.')+'</small>')}
 function shotPick(inp){const f=inp.files&&inp.files[0];if(!f)return;
   const done=d=>{SHOT=d;try{sessionStorage.setItem('anmShot',d)}catch(e){}renderShot();if(ORD&&document.getElementById('nov').classList.contains('on'))orderCard();toast('Payment screenshot added')};
   const rd=new FileReader();rd.onload=()=>{const im=new Image();
@@ -1348,10 +1364,10 @@ async function shotShare(){if(!SHOT)return;let f=null;try{f=shotFile()}catch(e){
 function orderCard(){if(!ORD)return;const o=ORD,up=o.pay==='upi';
   const head=o.stage===1
    ?`<div class="tick">➜</div><div class="nm-fam">Almost there, ${o.first}</div><div class="nm-title">One step to go</div>
-     <div class="osend top">Your order will be confirmed once you send the message on WhatsApp. It is already written for you; just press <b>Send</b>.</div>`
+     <div class="osend top">Your order will be confirmed once you send the message on WhatsApp. It is already written for you${o.shotUrl?', with your payment screenshot attached':''}; just press <b>Send</b>.</div>`
    :`<div class="tick">✓</div><div class="nm-fam">Thank you, ${o.first}</div><div class="nm-title">Your order is on its way to us</div>
      <div class="osend top">Once your WhatsApp message is sent, we have your order. We will confirm it on WhatsApp shortly.</div>`;
-  const pay=!up||o.stage===1?'':`<div class="pshot"><b>Payment screenshot</b>
+  const pay=!up||o.stage===1||o.shotUrl?'':`<div class="pshot"><b>Payment screenshot</b>
      ${o.shared?'<div class="shok">Screenshot shared ✓ Thank you.</div>':SHOT?shotHTML(true)+'<button class="btn gold" onclick="shotShare()">Send payment screenshot</button><small>Choose WhatsApp, then Anmar Perfumes.</small>':'<small>Add your payment screenshot and send it to us in one tap.</small>'+shotHTML(true)}
      <div class="shelp${SHOT||o.shared?'':' on'}" id="shotHelp">You can also attach it yourself in the same WhatsApp chat: tap the attach icon, then Gallery.</div></div>`;
   const foot=o.stage===1
